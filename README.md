@@ -4,6 +4,10 @@ Exhibit A is an AI-powered dark-pattern investigator that examines checkout, sub
 
 Upload a screenshot or paste checkout text, and Exhibit A opens a case file with a Trap Score, evidence-based findings and a before-you-pay checklist.
 
+## 🌐 Live Demo
+
+[Open Exhibit A](https://exhibit-a-lac.vercel.app)
+
 ## ✨ Features
 
 - Upload checkout, subscription, cookie-consent or payment screenshots
