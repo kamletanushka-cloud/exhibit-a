@@ -1,5 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#f7f3ea",
+};
 
 export const metadata: Metadata = {
   title: "Exhibit A — Your Checkout, Under Investigation",

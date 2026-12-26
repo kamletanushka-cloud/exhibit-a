@@ -2,6 +2,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: only light;
   --paper: #f7f3ea;
   --folder: #e9dcc3;
   --navy: #17233f;
@@ -188,4 +189,9 @@ details summary::-webkit-details-marker {
   .folder-tab {
     display: none;
   }
+}
+@media (max-width: 640px) {
+  body { overflow-x: hidden; }
+  .folder::before { inset: 10px -4px -10px 8px; }
+  .folder-tab { top: -34px; right: 18px; transform: none; }
 }

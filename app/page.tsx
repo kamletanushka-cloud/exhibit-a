@@ -348,7 +348,7 @@ export default function Home() {
     "deg)";
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-7xl overflow-x-clip px-4 py-8 text-[#17233f] sm:px-6 lg:px-8">
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="script text-4xl leading-none text-[#6f87ad]">Current</p>
@@ -491,7 +491,7 @@ export default function Home() {
               </button>
             </div>
 
-            <p className="mt-4 text-sm leading-6 text-slate-700">
+            <p className="mt-4 rounded-sm border border-[#17233f]/25 bg-[#fff3a6] p-3 text-sm font-semibold leading-6 text-[#17233f]">
               Privacy note: do not upload card numbers, OTPs, passwords, or
               full payment details. Crop sensitive information out first.
             </p>
