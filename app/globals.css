@@ -207,3 +207,13 @@ details summary::-webkit-details-marker {
   .paper-card { background-color: #232b3d !important; color: #f7f3ea !important; }
   .dotted-label { background-color: #232b3d !important; color: #f7f3ea !important; }
 }
+
+@media (max-width: 640px) {
+  .folder { transform: none !important; }
+  .folder::before { display: none; }
+}
+@media (prefers-color-scheme: dark) {
+  body { background-image: none !important; }
+  header h1, header p { color: #f7f3ea !important; }
+  .folder, .paper-card { background-image: none !important; }
+}
