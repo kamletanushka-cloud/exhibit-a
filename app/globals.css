@@ -199,3 +199,11 @@ details summary::-webkit-details-marker {
 .folder { background-color: #e9dcc3 !important; color: #17233f !important; }
 .paper-card { background-color: #fffdf8 !important; color: #17233f !important; }
 @media (max-width: 640px) { .folder { max-width: 100%; } }
+
+@media (prefers-color-scheme: dark) {
+  body { background-color: #10131c !important; color: #f7f3ea !important; }
+  .folder { background-color: #1b2130 !important; color: #f7f3ea !important; }
+  .folder h1, .folder h2, .folder p, .folder label, .folder span { color: #f7f3ea !important; }
+  .paper-card { background-color: #232b3d !important; color: #f7f3ea !important; }
+  .dotted-label { background-color: #232b3d !important; color: #f7f3ea !important; }
+}
