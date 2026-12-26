@@ -195,3 +195,7 @@ details summary::-webkit-details-marker {
   .folder::before { inset: 10px -4px -10px 8px; }
   .folder-tab { top: -34px; right: 18px; transform: none; }
 }
+
+.folder { background-color: #e9dcc3 !important; color: #17233f !important; }
+.paper-card { background-color: #fffdf8 !important; color: #17233f !important; }
+@media (max-width: 640px) { .folder { max-width: 100%; } }
