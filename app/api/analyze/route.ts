@@ -2,6 +2,17 @@
 import { GoogleGenAI } from "@google/genai";
 import { NextRequest, NextResponse } from "next/server";
 
+// Simple in-memory rate limit (per instance): 20 req/min/IP. For production scale use Upstash/Vercel KV.
+const hits = new Map<string, number[]>();
+function rateLimited(req: Request): boolean {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const now = Date.now();
+  const arr = (hits.get(ip) || []).filter((t) => now - t < 60000);
+  arr.push(now); hits.set(ip, arr);
+  return arr.length > 20;
+}
+
+
 const SYSTEM_PROMPT = [
   "You are Exhibit A, an AI investigator that spots possible dark patterns",
   "in shopping, checkout, subscription, cookie-consent and payment screens.",
@@ -94,6 +105,7 @@ function normalizeReport(report: Record<string, unknown>) {
 }
 
 export async function POST(request: NextRequest) {
+  if (rateLimited(request)) return new Response(JSON.stringify({ error: "Too many requests. Slow down and try again in a minute." }), { status: 429, headers: { "Content-Type": "application/json" } });
   try {
     const apiKey = process.env.GEMINI_API_KEY;
 
